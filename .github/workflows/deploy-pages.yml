@@ -8,7 +8,7 @@ on:
       runner:
         description: Hosted runner for deployment recovery
         type: choice
-        default: ubuntu-latest
+        default: windows-latest
         options:
           - ubuntu-latest
           - windows-latest
@@ -21,7 +21,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   build:
-    runs-on: ${{ inputs.runner || 'ubuntu-latest' }}
+    runs-on: ${{ inputs.runner || 'windows-latest' }}
     env:
       VITE_API_BASE_URL: ${{ vars.JIKEORO_API_BASE_URL }}
       VITE_APP_BASE: /jikeoro-senior-app-proto/
@@ -49,7 +49,7 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ${{ inputs.runner || 'ubuntu-latest' }}
+    runs-on: ${{ inputs.runner || 'windows-latest' }}
     needs: build
     steps:
       - name: Deploy to GitHub Pages
